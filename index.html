@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HSS | Herbal Sunnah Store - Premium & Trusted</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        body { font-family: 'Poppins', sans-serif; scroll-behavior: smooth; }
+        .bg-emerald-hss { background-color: #064E3B; }
+        .text-emerald-hss { color: #064E3B; }
+        .accent-gold { color: #D4AF37; }
+        .glass { background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px); }
+    </style>
+</head>
+<body class="bg-gray-50" x-data="{ 
+    page: 'home', 
+    scrolled: false,
+    selectedProduct: null,
+    products: [
+        { id: 1, name: 'Madu Sidr Yaman', price: '450.000', img: 'https://images.unsplash.com/photo-1558642452-9d2a7deb7f62?w=400', desc: 'Madu terbaik dunia dari nektar pohon Sidr di Yaman.', benefit: 'Imunitas & Stamina', usage: '1-2 Sendok makan pagi & malam.' },
+        { id: 2, name: 'Habbatussauda Ethiopia', price: '125.000', img: 'https://images.unsplash.com/photo-1471193945509-9ad0617afabf?w=400', desc: 'Jintan hitam pilihan perasan pertama (Cold Pressed).', benefit: 'Antioksidan & Pernapasan', usage: '2 Kapsul sehari setelah makan.' },
+        { id: 3, name: 'Zaitun Extra Virgin', price: '185.000', img: 'https://images.unsplash.com/photo-1512149673953-1e251807ec7c?w=400', desc: 'Minyak zaitun murni dari perkebunan Tursina.', benefit: 'Kesehatan Jantung & Kulit', usage: 'Bisa diminum langsung atau untuk salad.' }
+    ]
+}" @scroll.window="scrolled = window.pageYOffset > 50">
+
+    <nav class="fixed w-full z-[100] transition-all duration-500" :class="scrolled || page !== 'home' ? 'glass shadow-md py-3' : 'bg-transparent py-6'">
+        <div class="container mx-auto px-6 flex justify-between items-center">
+            <div class="flex items-center space-x-2 cursor-pointer" @click="page = 'home'">
+                <div class="relative w-10 h-10 flex items-center justify-center">
+                    <svg viewBox="0 0 100 100" class="w-full h-full">
+                        <path d="M75,20 C50,20 30,40 30,65 C30,78 35,90 45,95 C35,90 25,75 25,60 C25,35 45,15 70,15 C75,15 80,16 85,18 C80,19 75,20 75,20 Z" fill="#D4AF37"/>
+                        <path d="M52,15 C55,5 65,5 65,5 C65,5 65,15 55,20 C53,21 52,15 52,15 Z" fill="#22C55E"/>
+                        <text x="52%" y="65%" text-anchor="middle" :fill="scrolled || page !== 'home' ? '#064E3B' : 'white'" font-weight="900" font-size="22">HSS</text>
+                    </svg>
+                </div>
+                <span class="font-bold text-lg tracking-tighter" :class="scrolled || page !== 'home' ? 'text-emerald-hss' : 'text-white'">HSS <span class="accent-gold">STORE</span></span>
+            </div>
+
+            <div class="hidden md:flex space-x-8 text-[10px] font-bold uppercase tracking-widest" :class="scrolled || page !== 'home' ? 'text-gray-600' : 'text-white'">
+                <button @click="page = 'home'" class="hover:text-gold transition">Beranda</button>
+                <button @click="page = 'catalog'" class="hover:text-gold transition">Katalog</button>
+                <button @click="page = 'testimony'" class="hover:text-gold transition">Testimoni</button>
+                <button @click="page = 'about'" class="hover:text-gold transition">Tentang Kami</button>
+                <button @click="page = 'contact'" class="hover:text-gold transition">Kontak</button>
+            </div>
+            
+            <a href="https://wa.me/62812345678" class="bg-emerald-hss text-white px-6 py-2 rounded-full text-[10px] font-bold shadow-lg">WHATSAPP</a>
+        </div>
+    </nav>
+
+    <main class="min-h-screen">
+
+        <div x-show="page === 'home'" x-cloak>
+            <section class="relative h-screen flex items-center bg-emerald-hss overflow-hidden">
+                <img src="https://images.unsplash.com/photo-1543459176-65fe2828e478?q=80&w=2070" class="absolute inset-0 w-full h-full object-cover opacity-30">
+                <div class="container mx-auto px-6 relative z-10">
+                    <h1 class="text-white text-5xl md:text-7xl font-bold mb-6">HSS – Herbal Sunnah Store</h1>
+                    <p class="text-gray-200 text-xl mb-10 max-w-2xl">Solusi Sehat Alami Sesuai Sunnah. Kami menghadirkan kemurnian alam dalam setiap produk untuk keberkahan keluarga Anda.</p>
+                    <button @click="page = 'catalog'" class="bg-gold text-white px-10 py-4 rounded-full font-bold shadow-2xl hover:scale-105 transition-all">Lihat Koleksi Produk</button>
+                </div>
+            </section>
+        </div>
+
+        <div x-show="page === 'catalog'" class="pt-32 pb-20 container mx-auto px-6" x-cloak>
+            <h2 class="text-4xl font-bold text-emerald-hss mb-12 text-center">Katalog <span class="accent-gold italic">Terpercaya</span></h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+                <template x-for="p in products" :key="p.id">
+                    <div class="bg-white p-4 rounded-[2.5rem] shadow-sm hover:shadow-xl transition-all cursor-pointer" @click="selectedProduct = p; page = 'detail'">
+                        <div class="relative h-72 overflow-hidden rounded-[2rem] mb-6">
+                            <span class="absolute top-4 left-4 bg-emerald-hss text-white text-[10px] px-3 py-1 rounded-full z-10 font-bold uppercase tracking-widest">Sunnah Choice</span>
+                            <img :src="p.img" class="w-full h-full object-cover">
+                        </div>
+                        <h3 class="text-xl font-bold mb-2 text-emerald-hss" x-text="p.name"></h3>
+                        <p class="text-gray-400 text-sm mb-4" x-text="p.benefit"></p>
+                        <div class="flex justify-between items-center border-t pt-4">
+                            <span class="text-xl font-bold">Rp <span x-text="p.price"></span></span>
+                            <span class="text-emerald-hss text-xs font-bold uppercase">Detail <i class="fas fa-arrow-right ml-1"></i></span>
+                        </div>
+                    </div>
+                </template>
+            </div>
+        </div>
+
+        <div x-show="page === 'detail'" class="pt-32 pb-20 container mx-auto px-6" x-cloak>
+            <div class="flex flex-col md:flex-row gap-16" x-if="selectedProduct">
+                <div class="md:w-1/2">
+                    <img :src="selectedProduct?.img" class="w-full rounded-[3rem] shadow-2xl">
+                </div>
+                <div class="md:w-1/2">
+                    <button @click="page = 'catalog'" class="text-emerald-hss mb-6 block font-bold"><i class="fas fa-arrow-left"></i> Kembali ke Katalog</button>
+                    <h2 class="text-5xl font-bold text-emerald-hss mb-4" x-text="selectedProduct?.name"></h2>
+                    <p class="text-2xl accent-gold font-bold mb-8">Rp <span x-text="selectedProduct?.price"></span></p>
+                    
+                    <div class="space-y-6 mb-10">
+                        <div>
+                            <h4 class="font-bold uppercase text-xs tracking-widest mb-2">Deskripsi</h4>
+                            <p class="text-gray-500 leading-relaxed" x-text="selectedProduct?.desc"></p>
+                        </div>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="bg-white p-4 rounded-2xl">
+                                <h4 class="font-bold text-[10px] uppercase text-gold">Manfaat</h4>
+                                <p class="text-sm font-semibold" x-text="selectedProduct?.benefit"></p>
+                            </div>
+                            <div class="bg-white p-4 rounded-2xl">
+                                <h4 class="font-bold text-[10px] uppercase text-gold">Saran Pakai</h4>
+                                <p class="text-sm font-semibold" x-text="selectedProduct?.usage"></p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <a :href="'https://wa.me/62812345678?text=Halo%20HSS,%20saya%20ingin%20order%20' + selectedProduct?.name" class="block text-center bg-emerald-hss text-white py-5 rounded-2xl font-bold shadow-xl hover:bg-black transition-all">
+                        <i class="fab fa-whatsapp mr-2 text-xl"></i> Pesan via WhatsApp
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div x-show="page === 'testimony'" class="pt-32 pb-20 container mx-auto px-6" x-cloak>
+            <h2 class="text-4xl font-bold text-emerald-hss mb-12 text-center">Apa Kata <span class="accent-gold">Keluarga HSS?</span></h2>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-white p-8 rounded-[2rem] border border-gray-100 shadow-sm text-center">
+                    <div class="flex justify-center text-yellow-400 mb-4 italic">⭐⭐⭐⭐⭐</div>
+                    <p class="text-gray-500 italic mb-6">"Alhamdulillah, Madu Yaman-nya asli. Badan terasa lebih ringan dan imunitas anak-anak terjaga."</p>
+                    <h5 class="font-bold text-emerald-hss">Ummi Maryam</h5>
+                    <p class="text-[10px] text-gray-400">Bandung, Jawa Barat</p>
+                </div>
+                </div>
+        </div>
+
+        <div x-show="page === 'about'" class="pt-32 pb-20 container mx-auto px-6 text-center" x-cloak>
+            <div class="max-w-3xl mx-auto">
+                <h2 class="text-4xl font-bold text-emerald-hss mb-8 italic">Tentang HSS</h2>
+                <p class="text-xl text-gray-500 leading-loose">HSS hadir untuk menghadirkan solusi kesehatan alami berdasarkan sunnah Nabi ﷺ dengan produk halal, aman, dan terpercaya. Kami percaya bahwa setiap mukmin harus memiliki fisik yang kuat untuk ibadah yang maksimal.</p>
+                <div class="grid grid-cols-3 gap-4 mt-16">
+                    <div class="p-6 bg-white rounded-3xl"><h4 class="font-bold text-emerald-hss">100%</h4><p class="text-xs text-gray-400">Halal Murni</p></div>
+                    <div class="p-6 bg-white rounded-3xl"><h4 class="font-bold text-emerald-hss">Trusted</h4><p class="text-xs text-gray-400">Ribuan Botol</p></div>
+                    <div class="p-6 bg-white rounded-3xl"><h4 class="font-bold text-emerald-hss">Premium</h4><p class="text-xs text-gray-400">Kualitas Ekspor</p></div>
+                </div>
+            </div>
+        </div>
+
+        <div x-show="page === 'contact'" class="pt-32 pb-20 container mx-auto px-6 text-center" x-cloak>
+            <h2 class="text-4xl font-bold text-emerald-hss mb-12 italic">Hubungi Kami</h2>
+            <div class="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+                <a href="https://wa.me/62812345678" class="bg-white p-10 rounded-[2.5rem] shadow-sm hover:shadow-xl transition-all block border border-emerald-50">
+                    <i class="fab fa-whatsapp text-4xl text-green-500 mb-4"></i>
+                    <h4 class="font-bold text-emerald-hss">WhatsApp Official</h4>
+                    <p class="text-xs text-gray-400">Respon cepat 08.00 - 21.00</p>
+                </a>
+                <a href="#" class="bg-white p-10 rounded-[2.5rem] shadow-sm hover:shadow-xl transition-all block border border-pink-50">
+                    <i class="fab fa-instagram text-4xl text-pink-600 mb-4"></i>
+                    <h4 class="font-bold text-emerald-hss">Instagram @HSS.Store</h4>
+                    <p class="text-xs text-gray-400">Update tips harian</p>
+                </a>
+            </div>
+        </div>
+
+    </main>
+
+    <footer class="bg-white border-t py-12">
+        <div class="container mx-auto px-6 text-center">
+            <p class="text-[10px] tracking-widest text-gray-400 uppercase italic font-bold">© 2026 HSS - Herbal Sunnah Store. Berkah & Sehat Alami.</p>
+        </div>
+    </footer>
+
+    <a href="https://wa.me/62812345678" class="fixed bottom-6 right-6 z-[100] bg-emerald-hss text-white p-5 rounded-full shadow-2xl hover:scale-110 transition-all">
+        <i class="fab fa-whatsapp text-2xl"></i>
+    </a>
+
+</body>
+</html>
